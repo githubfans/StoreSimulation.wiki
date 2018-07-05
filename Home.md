@@ -74,4 +74,5 @@ CREATE TABLE Products (
 
 
 ***Seller stocks***
+
 `SELECT s.firstname, SUM(p.stock) p_stock, COUNT(p.id) p_total FROM Seller s JOIN Products p ON s.id=p.idSeller GROUP BY s.id ORDER BY p_stock DESC LIMIT 0,10;`
