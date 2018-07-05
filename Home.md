@@ -71,3 +71,7 @@ CREATE TABLE Products (
 **MYSQL queries**
 
 `mysql> use demotrx; select title, stock from Products where 1 and stock<=10 order by stock limit 0,10 ; select sum(stock) from Products; select MAX(id), MIN(id), TIMEDIFF(MAX(dateadd), MIN(dateadd)) as timef, unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd)) as secs, MAX(id)/(unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd))) as trx_in_1sec, MAX(id)/((unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd)))/60) as trx_in_1minute from Transaction; select MAX(dateadd), MIN(dateadd), sum(numItems) items,unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd)) as secs, SUM(numItems)/(unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd))) as items_in_sec, SUM(numItems)/(unix_timestamp(MAX(dateadd)) - unix_timestamp(MIN(dateadd)))*60 as items_in_min from SessionOrders; SELECT table_name, table_rows FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'demotrx'; show status where variable_name like 'connections%' or variable_name like 'thread%' or variable_name like 'bytes%' or variable_name like 'que%' or variable_name like 'com_sel%';`
+
+
+***Seller stocks***
+`SELECT s.firstname, SUM(p.stock) p_stock, COUNT(p.id) p_total FROM Seller s JOIN Products p ON s.id=p.idSeller GROUP BY s.id ORDER BY p_stock DESC LIMIT 0,10;`
